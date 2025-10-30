@@ -27,7 +27,7 @@ def kirim_notif_admin(pesan: str, context: CallbackContext):
             print(f"Gagal kirim ke admin {admin_id}: {e}")
 
 def simpan_ke_sheet(username_tg: str, pesan: str, link_gambar: str):
-    username_link = f"(t.me/{username_tg})"
+    username_link = f"t.me/{username_tg}"
     worksheet.append_row([username_link, pesan, link_gambar])
 
 # Handlers
@@ -42,7 +42,7 @@ def cek(update: Update, context: CallbackContext):
 
 def pengaduan(update: Update, context: CallbackContext):
     user = update.message.from_user
-    username = user.username or user.id
+    username = user.username or str(user.id)
     pesan = update.message.text or ""
     
     if update.message.photo:
@@ -86,14 +86,15 @@ def main():
         # Error handler
         dispatcher.add_error_handler(error_handler)
         
-        print("Bot berjalan...")
+        print("✅ Bot berjalan...")
         
         # Start polling
         updater.start_polling()
+        print("✅ Bot berhasil start polling...")
         updater.idle()
         
     except Exception as e:
-        print(f"Error starting bot: {e}")
+        print(f"❌ Error starting bot: {e}")
 
 if __name__ == "__main__":
     main()
